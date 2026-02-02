@@ -1,0 +1,15 @@
+name: Daily Challenge Generator
+
+on:
+  schedule:
+    # Runs at 00:00 UTC every day
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allows manual triggering from GitHub Actions tab
+
+jobs:
+  ping-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping API to Generate Daily Challenge
+        run: |
+          curl -I "https://headlines-noah.web.app/api/daily-challenge"

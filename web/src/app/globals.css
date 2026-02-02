@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* 
+  Theme System 
+  Variables are defined based on [data-mode] and [data-era] attributes.
+*/
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-era: var(--font-style);
+
+  /* Mapping for Tailwind CSS */
+  --primary-bg: var(--background);
+  --primary-text: var(--foreground);
+}
+
+/* =========================================
+   DEFAULT THEME (Modern Minimalist)
+   ========================================= */
+
+/* Default Dark (Base) */
+:root, [data-mode="dark"] {
+  --background: #171717;
+  --foreground: #ffffff;
+  --primary: #3b82f6;
+  --accent: #60a5fa;
+  --font-style: sans-serif;
+}
+
+/* Default Light */
+[data-mode="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #2563eb;
+  --accent: #3b82f6;
+  --font-style: sans-serif;
+}
+
+/* =========================================
+   1920s THEME (Art Deco / Sepia)
+   ========================================= */
+
+/* 1920s Light */
+[data-era="1920"][data-mode="light"] {
+  --background: #f4ecd8; /* Parchment */
+  --foreground: #2c241a; /* Dark Brown */
+  --primary: #8b5e3c;    /* Bronze/Leather */
+  --accent: #d4af37;     /* Gold */
+  --font-style: "Courier New", Courier, monospace;
+}
+
+/* 1920s Dark */
+[data-era="1920"][data-mode="dark"] {
+  --background: #1a120b; /* Deep Brown/Black */
+  --foreground: #e6dace; /* Off-White/Sepia Text */
+  --primary: #c5a065;    /* Muted Gold */
+  --accent: #8b5e3c;     /* Bronze */
+  --font-style: "Courier New", Courier, monospace;
+}
+
+/* =========================================
+   1950s THEME (Mid-Century Modern / Pastel)
+   ========================================= */
+
+/* 1950s Light */
+[data-era="1950"][data-mode="light"] {
+  --background: #e0f2f1; /* Mint Cream */
+  --foreground: #263238; /* Dark Blue Grey */
+  --primary: #ff8a80;    /* Pastel Red */
+  --accent: #4db6ac;     /* Teal */
+  --font-style: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+}
+
+/* 1950s Dark */
+[data-era="1950"][data-mode="dark"] {
+  --background: #263238; /* Dark Slate */
+  --foreground: #e0f2f1; /* Mint Text */
+  --primary: #ef5350;    /* Red Accent */
+  --accent: #80cbc4;     /* Teal Accent */
+  --font-style: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+}
+
+/* =========================================
+   1980s THEME (Synthwave / Neon)
+   ========================================= */
+
+/* 1980s Light (Miami Vice Day) */
+[data-era="1980"][data-mode="light"] {
+  --background: #fdf2f8; /* Very Light Pink */
+  --foreground: #2d0036; /* Dark Purple */
+  --primary: #ff00ff;    /* Magenta */
+  --accent: #00ffff;     /* Cyan */
+  --font-style: "Impact", Charcoal, sans-serif;
+}
+
+/* 1980s Dark (Synthwave Night) */
+[data-era="1980"][data-mode="dark"] {
+  --background: #0d0221; /* Deep Space Purple */
+  --foreground: #f0f0f0; /* White */
+  --primary: #ff00ff;    /* Neon Pink */
+  --accent: #00ffff;     /* Neon Cyan */
+  --font-style: "Impact", Charcoal, sans-serif;
+}
+
+/* =========================================
+   2000s THEME (Frutiger Aero / Y2K)
+   ========================================= */
+
+/* 2000s Light */
+[data-era="2000"][data-mode="light"] {
+  --background: #ffffff; /* Glossy White */
+  --foreground: #003366; /* Corporate Blue */
+  --primary: #00aaff;    /* Sky Blue */
+  --accent: #80ff00;     /* Lime Green */
+  --font-style: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2000s Dark */
+[data-era="2000"][data-mode="dark"] {
+  --background: #001f3f; /* Deep Navy */
+  --foreground: #e0f7fa; /* Light Cyan Text */
+  --primary: #00aaff;    /* Cyan Glow */
+  --accent: #4caf50;     /* Green Glow */
+  --font-style: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-style);
+  transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+}
